@@ -1,5 +1,7 @@
 import re
 import random
+from pathlib import Path
+
 import joblib
 
 import numpy as np
@@ -85,6 +87,7 @@ class Process(object):
             feat_map[feat] = dict(
                 zip(vocabulary[feat], range(1, len(vocabulary[feat]) + 1)))
         c = 0
+        Path(write_path).parent.mkdir(parents=True, exist_ok=True)
         with open(write_path + '.train', 'w') as fw1:
             with open(write_path + '.dev', 'w') as fw2:
                 fw1.write('click,purchase,' + ','.join(use_columns) + '\n')

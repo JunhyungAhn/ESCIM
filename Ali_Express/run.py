@@ -20,11 +20,16 @@ def run(config_file="Ali_Express/config.json", country='ES', **kwargs):
   batch_size = config['batch_size']
   gpu_num = config['gpu_num']
   
-  train_dataset = AliExpressDataset(os.path.join('./Ali_Express/data', country) + '/train.csv')
-  
+  data_dir = os.path.join('./Ali_Express/data', country)
+  train_path = os.path.join(data_dir, 'train_split.csv')
+  if not os.path.isfile(train_path):
+    # Previous releases wrote the processed split to train.csv.
+    train_path = os.path.join(data_dir, 'train.csv')
+  train_dataset = AliExpressDataset(train_path)
+
   # Generate dataloaders
   train_loader = get_dataloader(
-    os.path.join('./Ali_Express/data/', country) + '/train.csv',
+    train_path,
     batch_size, 
     is_train=True
   )
