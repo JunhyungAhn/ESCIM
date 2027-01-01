@@ -134,8 +134,9 @@ For Ali-Express, place the original `train.csv` and `test.csv` under
 Preprocessing creates `train_split.csv`, `train_clicked.csv`, and `val.csv`
 without changing either downloaded file. For a directory prepared by an older
 checkout, the runner still accepts its processed `train.csv` when
-`train_split.csv` is absent. To preprocess that directory again, first restore
-the original downloaded `train.csv`.
+`train_split.csv` is absent. Before reusing an older directory with the new
+preprocessor, restore the original downloaded `train.csv` and rerun
+preprocessing to regenerate the training and validation splits.
 
 ### Preprocessing
 
