@@ -22,7 +22,7 @@ vocabulary_size = {
 data_path = 'data/Ali-CCP/sample_skeleton_{}.csv'
 common_feat_path = 'data/Ali-CCP/common_features_{}.csv'
 enum_path = 'data/ctrcvr_enum.pkl'
-write_path = 'data/ctr_cvr'
+write_path = 'Ali_CCP/data/ctr_cvr'
 use_columns = [
     '101',
     '121',
@@ -48,7 +48,7 @@ column_type = {
   'deep': ['101', '121', '122', '124', '125', '126', '127', '128', '129', '205', '206', '207', '216', '301']
 }
 
-TRAIN_PATH = './Ali_CCP/data/ctr_cvr.train'
-TRAIN_CLICKED_PATH = './Ali_CCP/data/ctr_cvr.train_clicked'
-VAL_PATH = './Ali_CCP/data/ctr_cvr.dev'
-TEST_PATH = './Ali_CCP/data/ctr_cvr.test'
+TRAIN_PATH = write_path + '.train'
+TRAIN_CLICKED_PATH = write_path + '.train_clicked'
+VAL_PATH = write_path + '.dev'
+TEST_PATH = write_path + '.test'

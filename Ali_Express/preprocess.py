@@ -9,14 +9,10 @@ def process(country):
   # Load the CSV file
   df = pd.read_csv(f'Ali_Express/data/{country}/train.csv')
   
-  # Split the data into 90% training and 10% testing
-  train_df, test_df = train_test_split(df, test_size=0.1, random_state=42)
-  
-  # Overwrite the original 'train.csv' with the new train set
-  train_df.to_csv(f'Ali_Express/data/{country}/train.csv', index=False)
-
-  # Save the test set
-  test_df.to_csv(f'Ali_Express/data/{country}/val.csv', index=False)
+  # Keep the downloaded training CSV intact and split it reproducibly.
+  train_df, val_df = train_test_split(df, test_size=0.1, random_state=42)
+  train_df.to_csv(f'Ali_Express/data/{country}/train_split.csv', index=False)
+  val_df.to_csv(f'Ali_Express/data/{country}/val.csv', index=False)
   
   # Select clicked data only
   train_clicked_df = train_df[train_df['click']==1]

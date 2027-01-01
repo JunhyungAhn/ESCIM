@@ -50,8 +50,8 @@ Higher is better; the best result per column is in **bold**.
 | ESCM<sup>2</sup>-IPS | 0.6691 / 0.6424 | 0.6487 / 0.6281 | 0.6681 / 0.6407 | 0.6609 / 0.6374 |
 | ESCM<sup>2</sup>-DR  | 0.6609 / 0.6353 | 0.6502 / 0.6280 | 0.6485 / 0.6329 | 0.6489 / 0.6313 |
 | DCMT         | 0.6743 / 0.6451 | 0.6528 / 0.6338 | 0.6702 / 0.6389 | 0.6603 / 0.6350 |
-| **ESCIM-max**    | **0.6792** / 0.6487 | **0.6585** / **0.6401** | **0.6737** / 0.6413 | **0.6698** / 0.6467 |
-| **ESCIM-ratio**  | 0.6756 / **0.6566** | 0.6523 / 0.6382 | 0.6774 / **0.6475** | 0.6683 / **0.6534** |
+| **ESCIM-max**    | **0.6792** / 0.6487 | **0.6585** / **0.6401** | 0.6737 / 0.6413 | **0.6698** / 0.6467 |
+| **ESCIM-ratio**  | 0.6756 / **0.6566** | 0.6523 / 0.6382 | **0.6774** / **0.6475** | 0.6683 / **0.6534** |
 
 ### Ali-Express with MLP across Countries
 
@@ -123,12 +123,26 @@ pip install fire joblib numpy==1.23.5 pandas==1.5.3 scikit-learn torch torcheval
 - Ali-CCP: https://tianchi.aliyun.com/dataset/408
 - Ali-Express: https://tianchi.aliyun.com/dataset/74690
 
+From the repository root, unpack the four Ali-CCP files
+`common_features_train.csv`, `common_features_test.csv`,
+`sample_skeleton_train.csv`, and `sample_skeleton_test.csv` under
+`data/Ali-CCP/`. The preprocessor writes the training, clicked-training,
+validation, and test files to `Ali_CCP/data/`, where the runner reads them.
+
+For Ali-Express, place the original `train.csv` and `test.csv` under
+`Ali_Express/data/<country>/` (for example, `Ali_Express/data/ES/`).
+Preprocessing creates `train_split.csv`, `train_clicked.csv`, and `val.csv`
+without changing either downloaded file. For a directory prepared by an older
+checkout, the runner still accepts its processed `train.csv` when
+`train_split.csv` is absent. To preprocess that directory again, first restore
+the original downloaded `train.csv`.
+
 ### Preprocessing
 
 #### Using uv (Recommended)
 ```sh
 # 1. Preprocess Ali-CCP dataset
-uv run python Ali_CCP/preprocess.py
+uv run python -m Ali_CCP.preprocess
 
 # 2. Preprocess Ali-Express dataset
 uv run python Ali_Express/preprocess.py --country=ES
@@ -140,13 +154,19 @@ uv run python Ali_Express/preprocess.py --country=ES
 source .venv/bin/activate
 
 # 1. Preprocess Ali-CCP dataset
-python Ali_CCP/preprocess.py
+python -m Ali_CCP.preprocess
 
 # 2. Preprocess Ali-Express dataset
 python Ali_Express/preprocess.py --country=ES
 ```
 
 ### Running the Model
+
+The commands use the checked-in experiment configs. To run ESCIM on Ali-Express,
+set `"train_models": ["our"]` in `Ali_Express/config.json` first. The shipped
+Ali-Express config selects the `escm2-dr` baseline. Preprocess each country
+before running it. The paper tables report means over five runs, while both
+checked-in configs default to three trials.
 
 #### Using uv (Recommended)
 ```sh
